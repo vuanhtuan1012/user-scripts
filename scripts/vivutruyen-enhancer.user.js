@@ -3,7 +3,7 @@
  * @Date:   2026-12-20 08:31:17
  * @Email:  anh-tuan.vu@outlook.com
  * @Last Modified by:   VU Anh Tuan
- * @Last Modified time: 2026-12-20 08:31:58
+ * @Last Modified time: 2026-12-21 15:51:49
  */
 // ==UserScript==
 // @name         vivutruyen - Remove popups & unlock chapter
@@ -12,6 +12,7 @@
 // @description  Xoá popup quảng cáo/affiliate, hiện nội dung chương và gỡ khoá cuộn trên vivutruyen
 // @match        https://vivutruyen.net/*
 // @match        https://vivutruyen2.net/*
+// @match        https://yeutruyen.me/*
 // @run-at       document-start
 // @grant        none
 // ==/UserScript==
