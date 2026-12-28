@@ -3,7 +3,7 @@
  * @Date:   2026-12-27 00:44:28
  * @Email:  anh-tuan.vu@outlook.com
  * @Last Modified by:   VU Anh Tuan
- * @Last Modified time: 2026-12-27 00:44:32
+ * @Last Modified time: 2026-12-28 07:45:13
  */
 // ==UserScript==
 // @name         comong.site - Remove Shopee popup & click overlays
@@ -11,6 +11,8 @@
 // @version      1.0.0
 // @description  Ẩn popup Shopee và các lớp phủ trong suốt bắt click
 // @match        https://comong.site/*
+// @match        https://comong2.site/*
+// @match        https://hongtruyenhot.site/*
 // @run-at       document-start
 // @grant        none
 // ==/UserScript==
