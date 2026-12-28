@@ -3,7 +3,7 @@
  * @Date:   2026-12-27 00:44:28
  * @Email:  anh-tuan.vu@outlook.com
  * @Last Modified by:   VU Anh Tuan
- * @Last Modified time: 2026-12-28 07:45:13
+ * @Last Modified time: 2026-12-28 13:27:54
  */
 // ==UserScript==
 // @name         comong.site - Remove Shopee popup & click overlays
@@ -22,14 +22,18 @@
 
   const style = document.createElement('style');
   style.textContent = `
-    /* Lớp phủ trong suốt bắt click (overlay-aff-0, -1, -2...) */
-    .overlay-aff, [id^="overlay-aff-"] {
+    /* Lớp phủ trong suốt bắt click (comong: overlay-aff-N; hongtruyenhot: #overlay) */
+    .overlay-aff, [id^="overlay-aff-"], #overlay {
       display: none !important;
       pointer-events: none !important;
     }
 
-    /* Popup Shopee: chỉ nhắm vào .popup có chứa link redirect, tránh ẩn nhầm popup khác */
-    .popup:has(#popup-redirect-link), #popup-redirect-link {
+    /* Popup Shopee: dạng ảnh/link (.popup_redirect-point) và dạng chữ */
+    .popup:has(.popup_redirect-point),
+    .popup:has(#popup-redirect-link),
+    .popup:has(a[href*="shopee."]),
+    .popup:has(a[href*="lazada."]),
+    #popup-redirect-link {
       display: none !important;
       pointer-events: none !important;
     }
