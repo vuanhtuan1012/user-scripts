@@ -10,6 +10,7 @@ A small collection of userscripts that remove intrusive affiliate popups and inv
 | `tinhthu.user.js` | `tinhthu.site` | Hides the affiliate modal, the transparent click-catching overlay and the "content locked" box, and makes the chapter visible. |
 | `comong.user.js` | `comong.site`, `comong2.site`, `hongtruyenhot.site` | Hides the Shopee popup and the transparent full-screen overlays that open ads on any click. |
 | `nhatruyenhay.user.js` | `nhatruyenhay.com`, `bachngoclau.com` | Hides the Shopee ad modal (Bootstrap modal and its backdrop), restores page scrolling, and blocks ad tabs opened through `window.open` or `a.click()`. |
+| `daotruyen.user.js` | `daotruyen.me` | Shows the chapter text that the site's API already delivered but the interface holds back behind an ad block, and blocks the ad tabs that open on click. |
 
 ## Requirements
 
