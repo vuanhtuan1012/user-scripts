@@ -4,13 +4,14 @@ A small collection of userscripts that remove intrusive affiliate popups and inv
 
 ## Scripts
 
-| Script | Sites | What it does |
-|---|---|---|
-| `vivutruyen.user.js` | `vivutruyen.net`, `vivutruyen2.net`, `yeutruyen.me` | Removes the Shopee/Lazada popups and the invisible link overlay, reveals the chapter text, and removes the scroll lock. |
-| `tinhthu.user.js` | `tinhthu.site` | Hides the affiliate modal, the transparent click-catching overlay and the "content locked" box, and makes the chapter visible. |
-| `comong.user.js` | `comong.site`, `comong2.site`, `hongtruyenhot.site` | Hides the Shopee popup and the transparent full-screen overlays that open ads on any click. |
-| `nhatruyenhay.user.js` | `nhatruyenhay.com`, `bachngoclau.com` | Hides the Shopee ad modal (Bootstrap modal and its backdrop), restores page scrolling, and blocks ad tabs opened through `window.open` or `a.click()`. |
-| `daotruyen.user.js` | `daotruyen.me` | Shows the chapter text that the site's API already delivered but the interface holds back behind an ad block, and blocks the ad tabs that open on click. |
+| Script                  | Sites                                               | What it does                                                                                                                                             |
+| ----------------------- | --------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `vivutruyen.user.js`    | `vivutruyen.net`, `vivutruyen2.net`, `yeutruyen.me` | Removes the Shopee/Lazada popups and the invisible link overlay, reveals the chapter text, and removes the scroll lock.                                  |
+| `tinhthu.user.js`       | `tinhthu.site`                                      | Hides the affiliate modal, the transparent click-catching overlay and the "content locked" box, and makes the chapter visible.                           |
+| `comong.user.js`        | `comong.site`, `comong2.site`, `hongtruyenhot.site` | Hides the Shopee popup and the transparent full-screen overlays that open ads on any click.                                                              |
+| `nhatruyenhay.user.js`  | `nhatruyenhay.com`, `bachngoclau.com`               | Hides the Shopee ad modal (Bootstrap modal and its backdrop), restores page scrolling, and blocks ad tabs opened through `window.open` or `a.click()`.   |
+| `daotruyen.user.js`     | `daotruyen.me`                                      | Shows the chapter text that the site's API already delivered but the interface holds back behind an ad block, and blocks the ad tabs that open on click. |
+| `truyennhaminh.user.js` | `truyennhaminh.io.vn`, `hoamattroi.site`            | Hide the Shopee (`ndt-popup-overlay`) and TikTok (`#tiktok-popup-overlay`) ad modals, and keep the pages scrollable.                                     |
 
 ## Requirements
 
@@ -40,7 +41,7 @@ git clone https://github.com/vuanhtuan1012/user-scripts.git
 
 ### Safari notes
 
-1. Install **Userscripts** from the App Store and enable it in *Settings > Safari > Extensions*. Allow it on the sites you want.
+1. Install **Userscripts** from the App Store and enable it in _Settings > Safari > Extensions_. Allow it on the sites you want.
 2. Choose the folder where the extension stores scripts, then add the script files there (or paste them into the extension's editor).
 3. `@run-at document-start` is less reliable on Safari, so a popup may flash briefly before being hidden.
 4. `comong.user.js` uses the CSS `:has()` selector, which needs Safari 15.4 or later.
@@ -76,14 +77,23 @@ Set it to `true`, reload the page and open the browser console to see which elem
 1. Open a chapter page while the popup is visible and run this in the console to list large floating elements:
 
    ```js
-   [...document.querySelectorAll('body *')]
+   [...document.querySelectorAll("body *")]
      .filter((e) => {
        const cs = getComputedStyle(e);
        const r = e.getBoundingClientRect();
-       return ['fixed', 'absolute'].includes(cs.position) && cs.display !== 'none' &&
-         r.width >= innerWidth * 0.5 && r.height >= innerHeight * 0.3;
+       return (
+         ["fixed", "absolute"].includes(cs.position) &&
+         cs.display !== "none" &&
+         r.width >= innerWidth * 0.5 &&
+         r.height >= innerHeight * 0.3
+       );
      })
-     .map((e) => ({ tag: e.tagName, id: e.id, cls: String(e.className).slice(0, 80), z: getComputedStyle(e).zIndex }));
+     .map((e) => ({
+       tag: e.tagName,
+       id: e.id,
+       cls: String(e.className).slice(0, 80),
+       z: getComputedStyle(e).zIndex,
+     }));
    ```
 
 2. Prefer exact `id` or class selectors over text matching. Text-based detection can hide real content by accident.
