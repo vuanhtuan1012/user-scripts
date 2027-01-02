@@ -3,93 +3,72 @@
  * @Date:   2027-01-01 23:40:51
  * @Email:  anh-tuan.vu@outlook.com
  * @Last Modified by:   VU Anh Tuan
- * @Last Modified time: 2027-01-01 23:41:46
+ * @Last Modified time: 2027-01-02 16:21:08
  */
 // ==UserScript==
-// @name         TruyenNhaMinh - All-in-One Popup Blocker
-// @namespace    http://tampermonkey.net/
-// @version      1.2
-// @description  Chặn popup Shopee (ndt-popup-overlay), TikTok (#tiktok-popup-overlay) và giữ cuộn trang trên truyennhaminh.io.vn
+// @name         truyennhaminh / hoamattroi - Remove popups
+// @namespace    https://violentmonkey.github.io/
+// @version      1.3.0
+// @description  Ẩn popup Shopee và TikTok Shop chèn vào lúc đang đọc, và giữ cho trang cuộn được
 // @match        https://truyennhaminh.io.vn/*
 // @match        https://hoamattroi.site/*
 // @run-at       document-start
-// @grant        GM_addStyle
+// @grant        none
 // ==/UserScript==
 
-(function () {
+(() => {
   "use strict";
 
-  const BLOCKED_SELECTORS = [
-    "div.ndt-popup-overlay",
-    '[class*="ndt-popup"]',
-    "#tiktok-popup-overlay",
-    "#tiktok_continue_btn",
-  ];
+  const DEBUG = false; // đổi thành true để xem log trong Console
+  const log = (...a) => DEBUG && console.log("[popup-remover]", ...a);
 
-  const css = `
-        /* Popup Shopee & TikTok */
-        ${BLOCKED_SELECTORS.join(",\n        ")} {
-            display: none !important;
-            visibility: hidden !important;
-            opacity: 0 !important;
-            pointer-events: none !important;
-        }
+  // Popup Shopee (class ndt-popup*) và popup TikTok Shop
+  const POPUP =
+    '[class*="ndt-popup"], #tiktok-popup-overlay, #tiktok_continue_btn';
+  const LOCK_CLASSES = ["modal-open", "overflow-hidden", "no-scroll"];
 
-        /* Đảm bảo trang luôn cuộn được */
-        html, body {
-            overflow: auto !important;
-            position: static !important;
-        }
-    `;
+  // CSS chèn sớm: popup bị ẩn ngay khi vừa được JS của site tạo ra
+  const style = document.createElement("style");
+  style.textContent = `
+    ${POPUP} { display: none !important; pointer-events: none !important; }
+    html, body {
+      overflow: visible !important;
+      overflow-y: auto !important;
+      position: static !important;
+    }
+  `;
+  (document.head || document.documentElement).appendChild(style);
 
-  if (typeof GM_addStyle !== "undefined") {
-    GM_addStyle(css);
-  } else {
-    const style = document.createElement("style");
-    style.textContent = css;
-    (document.head || document.documentElement).appendChild(style);
-  }
-
+  // Dọn hẳn popup khỏi DOM và gỡ các kiểu khoá cuộn của trang
   const purge = () => {
-    for (const sel of BLOCKED_SELECTORS) {
-      document.querySelectorAll(sel).forEach((el) => el.remove());
-    }
-    if (document.body) {
-      document.body.style.setProperty("overflow", "auto", "important");
-      document.body.classList.remove(
-        "modal-open",
-        "overflow-hidden",
-        "no-scroll",
-      );
-    }
+    document.querySelectorAll(POPUP).forEach((el) => {
+      el.remove();
+      log("removed:", el);
+    });
+    const body = document.body;
+    if (!body) return;
+    body.style.setProperty("overflow", "auto", "important");
+    LOCK_CLASSES.forEach((c) => {
+      if (body.classList.contains(c)) body.classList.remove(c);
+    });
   };
 
-  const observer = new MutationObserver((mutations) => {
-    for (const m of mutations) {
-      for (const node of m.addedNodes) {
-        if (node.nodeType !== 1) continue;
-        if (
-          BLOCKED_SELECTORS.some(
-            (sel) => node.matches?.(sel) || node.querySelector?.(sel),
-          )
-        ) {
-          purge();
-          return;
-        }
-      }
-    }
+  // Debounce + giới hạn số lần quét để không bao giờ treo trình duyệt
+  let timer;
+  let runs = 0;
+  const schedule = () => {
+    if (runs > 200) return;
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      runs++;
+      purge();
+    }, 150);
+  };
+
+  // Popup được chèn vào lúc đang đọc, nên theo dõi DOM
+  new MutationObserver(schedule).observe(document.documentElement, {
+    childList: true,
+    subtree: true,
   });
-
-  const start = () => {
-    purge();
-    if (document.body) {
-      observer.observe(document.body, { childList: true, subtree: true });
-    }
-  };
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", start, { once: true });
-  } else {
-    start();
-  }
+  document.addEventListener("DOMContentLoaded", schedule);
 })();
