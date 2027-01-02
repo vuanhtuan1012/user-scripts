@@ -3,7 +3,7 @@
  * @Date:   2026-12-27 00:44:28
  * @Email:  anh-tuan.vu@outlook.com
  * @Last Modified by:   VU Anh Tuan
- * @Last Modified time: 2027-01-02 18:13:22
+ * @Last Modified time: 2027-01-02 18:22:07
  */
 // ==UserScript==
 // @name         comong.site - Remove Shopee popup & click overlays
@@ -14,6 +14,7 @@
 // @match        https://comong2.site/*
 // @match        https://hongtruyenhot.site/*
 // @match        https://nangtho.site/*
+// @match        https://tinhvan.site/*
 // @run-at       document-start
 // @grant        none
 // ==/UserScript==
